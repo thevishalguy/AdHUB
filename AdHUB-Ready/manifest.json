@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "AdHUB",
+  "version": "1.0.0",
+  "description": "Block common ads and trackers with local MV3 rules and site controls.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "scripting", "tabs", "webNavigation", "webRequest", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>", "https://cloudflare-dns.com/*"],
+  "background": { "service_worker": "background/service-worker.js" },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "adhub_block", "enabled": true, "path": "rules/compiled/static_block_rules.json" },
+      { "id": "adhub_redirect", "enabled": true, "path": "rules/compiled/static_redirect_rules.json" }
+    ]
+  }
+}

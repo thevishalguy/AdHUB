@@ -1,0 +1,9 @@
+[
+  {
+    "domain": "example-social.com",
+    "selector": "article",
+    "childSelector": "span",
+    "text": "^Sponsored$",
+    "flags": ""
+  }
+]

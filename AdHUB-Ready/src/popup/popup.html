@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdHUB</title>
+  <link rel="stylesheet" href="./popup.css">
+  <script defer src="./popup.js"></script>
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><strong>AdHUB</strong></div>
+      <div class="header-control"><span id="master-label" class="visually-hidden">Ad blocker</span><button id="master-toggle" class="toggle" type="button" role="switch" aria-labelledby="master-label" aria-checked="true"><span></span></button></div>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="Blocked activity">
+        <div class="metric">
+          <div class="metric-heading"><span>Total blocked</span><svg class="green" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <strong id="total-count" class="metric-value">0</strong>
+          <span id="today-count" class="metric-detail green">0 today</span>
+        </div>
+        <div class="metric">
+          <div class="metric-heading"><span>This page</span><svg class="cyan" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></div>
+          <strong id="page-count" class="metric-value">0</strong>
+          <span id="site-name" class="metric-detail truncate">Current page</span>
+          <span id="page-breakdown" class="metric-detail truncate">Ads: 0 | Trackers: 0</span>
+        </div>
+      </section>
+
+      <section class="control-row" aria-label="Site protection">
+        <div class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 9v6m4-6v6"/></svg></div>
+        <div class="control-copy"><span id="site-label" class="control-title">Block ads on this page</span><span id="site-subtitle" class="control-subtitle">Loading page</span></div>
+        <button id="site-toggle" class="toggle" type="button" role="switch" aria-labelledby="site-label" aria-checked="false"><span></span></button>
+      </section>
+
+      <section class="control-row" aria-label="Universal protection">
+        <div class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></div>
+        <div class="control-copy"><span id="universal-label" class="control-title">Block ads on all websites</span><span class="control-subtitle">Protect every site by default</span></div>
+        <button id="universal-toggle" class="toggle" type="button" role="switch" aria-labelledby="universal-label" aria-checked="true"><span></span></button>
+      </section>
+
+      <footer class="footer"><svg class="green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span id="status">Bundled filter lists active</span></footer>
+    </main>
+  </div>
+</body>
+</html>
