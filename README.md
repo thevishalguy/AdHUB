@@ -29,11 +29,7 @@ If you only want the finished extension, select `D:\Users\visha\Music\AdHUB\AdHU
 
 The compiler caps enabled static rules at 30,000. Runtime reconciliation also checks the dynamic rule and unsafe dynamic rule limits. All resources in `dist/` are local; the only runtime network request initiated by the extension is a DNS-over-HTTPS CNAME lookup to Cloudflare for candidate same-site subdomains. Ad-marked overlays are hidden by cosmetic CSS. New pop-up tabs headed to a small set of known ad networks are closed when opened by a protected site.
 
-On YouTube, AdHUB hides sponsored feed cards and companion ad containers, removes known ad fields from player JSON, presses a visible Skip button when available, and mutes and accelerates an ad while the player reports ad playback. Reload an already-open YouTube tab after reloading the extension so its document-start scripts run.
-
-YouTube Music uses the same player JSON filtering plus selectors for its ad slots and sponsored music items. Spotify Web Player and Prime Video receive targeted filtering for elements explicitly marked as ads or sponsored, and available Skip Ad buttons are clicked. The global network rules remain enabled on all HTTP and HTTPS sites when universal mode is on.
-
-For ordinary sites, AdHUB also removes AdSense containers, Google ad iframes, and other clearly marked ad elements as they enter the DOM. LearnCBSE has an additional rule for its observed VidCrunch ad endpoint and article ad wrapper.
+For ordinary sites, AdHUB also removes AdSense containers, Google ad iframes, and other clearly marked ad elements as they enter the DOM. 
 
 The packaged rules immediately block common `/adserver/` and `/adservice/` subresource paths. The service worker also observes request URL metadata on protected pages. When it sees another clearly ad-named host or path, it installs a site-scoped DNR session rule for later requests to that endpoint. These learned rules are removed when protection is turned off or a site is excluded, and they expire when the browser closes. The first unseen request may already be in flight; AdHUB does not inspect response bodies or block ambiguous paths solely because they contain the letters `ad`.
 
